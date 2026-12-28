@@ -27,9 +27,24 @@ permissions:
  admintools.server.guide:
   description: "Être guide"
   default: op
+ 
+ admintools.freeze.use:
+  description: "Pouvoir utiliser la commande Freeze"
+  default: op
+ admintools.freeze.use:
+  description: "Pouvoir utiliser la commande Unfreeze"
+  default: op
 
 commands:
  tempban:
   permission: admintools.tempban.use
   permission-message: "Vous n'êtes pas autorisé à utiliser cette commande !"
   description: "Bannit temporairement un joueur"
+ freeze:
+  permission: admintools.freeze.use
+  permission-message: "Vous n'êtes pas autorisé à utiliser cette commande !"
+  description: "Immobilise un joueur"
+ unfreeze:
+  permission: admintools.unfreeze.use
+  permission-message: "Vous n'êtes pas autorisé à utiliser cette commande !"
+  description: "Arrête d' immobiliser un joueur"
