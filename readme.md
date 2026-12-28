@@ -128,7 +128,8 @@ Les permissions suivantes sont utilisées par AdminTools :
 | `admintools.server.moderator` | Grade Modérateur | OP |
 | `admintools.server.guide` | Grade Guide | OP |
 
-Ces permissions doivent être configurées dans le plugin externe de gestion des permissions.
+> [!IMPORTANT]
+>  Ces permissions doivent être configurées dans le plugin externe de gestion des permissions.
 
 ---
 
