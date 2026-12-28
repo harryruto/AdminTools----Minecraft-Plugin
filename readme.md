@@ -53,8 +53,8 @@ AdminTools reconnaît cinq grades différents grâce au système de permissions 
 | Guide | `admintools.server.guide` | 1 |
 | Modérateur | `admintools.server.moderator` | 2 |
 | Super-Modérateur | `admintools.server.supermoderator` | 3 |
-| Administrateur | `admintools.server.admin` | 4 |
-| Développeur | `admintools.server.dev` | 5 |
+| Développeur | `admintools.server.dev` | 4 |
+| Administrateur | `admintools.server.admin` | 5 |
 
 Chaque grade dispose de :
 - Un préfixe personnalisé.
@@ -274,7 +274,7 @@ Le plugin affiche également des messages dans la console lors de son activation
 
 Projet : AdminTools
 
-Version actuelle : **1.0**
+Version actuelle : **1.1**
 
 ---
 
