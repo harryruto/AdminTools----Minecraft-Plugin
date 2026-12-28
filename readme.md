@@ -1,8 +1,10 @@
 # AdminTools
 
-**Plugin Minecraft d'administration**
+**Plugin Minecraft d'administration et de modération**
 
-AdminTools est un plugin Minecraft développé en Java par **Harryruto**. Il a pour objectif de faciliter la gestion d'un serveur Minecraft grâce à différents outils destinés à l'équipe de modération et d'administration.
+AdminTools est un plugin Minecraft développé en Java par **Harryruto**. Il propose différents outils destinés aux administrateurs et aux équipes de modération afin de faciliter la gestion quotidienne d'un serveur Minecraft.
+
+Le plugin intègre notamment un système de grades, des messages personnalisés, le bannissement temporaire et un système de freeze avec protection contre les déconnexions.
 
 ---
 
@@ -19,67 +21,109 @@ AdminTools est un plugin Minecraft développé en Java par **Harryruto**. Il a p
 
 ---
 
-## Dépendance obligatoire : gestion des permissions
+## Dépendance : gestion des permissions
 
-**AdminTools nécessite un plugin externe de gestion des permissions pour fonctionner correctement avec son système de grades.**
+AdminTools utilise le système de permissions Bukkit/Spigot pour identifier les grades et contrôler l'accès aux commandes.
 
-AdminTools ne possède pas son propre système de gestion des groupes et des permissions.
+Pour gérer facilement les groupes et attribuer les permissions aux joueurs, l'installation d'un plugin externe de gestion des permissions est recommandée.
 
-Un plugin externe est donc indispensable pour :
+Ce plugin permet notamment de :
 
-- Créer et gérer les groupes de permissions.
+- Créer et gérer les groupes.
 - Attribuer des grades aux joueurs.
-- Définir les permissions associées à chaque grade.
-- Gérer les accès des différents membres du serveur.
+- Configurer les permissions de chaque groupe.
+- Gérer les accès des membres du staff.
 
-AdminTools récupère les permissions fournies par ce plugin externe afin d'identifier les grades des joueurs et d'appliquer les préfixes correspondants.
-
-**Important :** la création des groupes, l'attribution des grades et la configuration des permissions doivent être effectuées directement depuis le plugin externe de gestion des permissions.
+**Important :** AdminTools ne possède pas son propre système de gestion des groupes. La configuration des grades doit être effectuée depuis le plugin externe de permissions.
 
 ---
 
 ## Fonctionnalités
 
-### Gestion des grades
+### 1. Gestion des grades
 
-AdminTools permet d'identifier différents grades sur le serveur grâce à un système de permissions externe.
+AdminTools reconnaît cinq grades :
 
-Les grades disponibles sont :
+| Grade | Permission | Ordre |
+|---|---|---:|
+| Guide | `admintools.server.guide` | 1 |
+| Modérateur | `admintools.server.moderator` | 2 |
+| Super-Modérateur | `admintools.server.supermoderator` | 3 |
+| Administrateur | `admintools.server.admin` | 4 |
+| Développeur | `admintools.server.dev` | 5 |
 
-- **Administrateur** : accès au grade administrateur.
-- **Développeur** : identification des développeurs.
-- **Super-Modérateur** : identification des super-modérateurs.
-- **Modérateur** : identification des modérateurs.
-- **Guide** : identification des guides.
+Chaque grade possède :
+- Un préfixe personnalisé.
+- Un ordre d'affichage dans la liste des joueurs.
+- Une identification visuelle dans les messages de connexion.
 
-Chaque grade dispose d'un préfixe personnalisé dans la liste des joueurs et d'un ordre d'affichage spécifique.
+### 2. Messages de connexion
 
-### Messages de connexion
+Lorsqu'un joueur rejoint le serveur, AdminTools effectue automatiquement plusieurs actions :
 
-Lorsqu'un joueur rejoint le serveur, plusieurs actions sont effectuées automatiquement :
-
-- Attribution de son préfixe en fonction de ses permissions.
+- Identification de son grade.
+- Attribution de son préfixe.
 - Personnalisation de son nom dans la liste des joueurs.
-- Attribution d'un ordre d'affichage.
+- Définition de son ordre d'affichage.
 - Envoi d'un message de bienvenue personnalisé.
 - Personnalisation du message de connexion visible par les autres joueurs.
 
-### Messages de déconnexion
+### 3. Messages de déconnexion
 
-Lorsqu'un joueur quitte le serveur, AdminTools affiche un message personnalisé indiquant son départ.
+Lorsqu'un joueur quitte le serveur, un message personnalisé est affiché aux autres joueurs.
 
-### Bannissement temporaire
+Le message reprend notamment le nom du joueur et indique son départ.
 
-Le plugin intègre une commande permettant de bannir temporairement un joueur.
+### 4. Bannissement temporaire (TempBan)
 
-La commande prévoit :
+AdminTools intègre une commande de bannissement temporaire.
 
-- Le choix du joueur concerné.
-- Une durée de bannissement en millisecondes.
-- Une raison de bannissement.
-- Un message personnalisé lors de l'expulsion du joueur.
-- L'affichage de la date de fin du bannissement.
-- Un message de journalisation destiné à l'administration.
+Fonctionnalités :
+- Choix du joueur à bannir.
+- Définition d'une durée en millisecondes.
+- Ajout d'une raison.
+- Expulsion du joueur.
+- Affichage de la date de fin du bannissement.
+- Enregistrement d'un message de journalisation dans la console.
+- Notification de l'administration.
+
+### 5. Immobilisation des joueurs (Freeze)
+
+La commande `/freeze` permet aux membres autorisés du staff d'immobiliser un joueur.
+
+Lorsqu'un joueur est freeze :
+- Sa vitesse de marche est réglée sur `0`.
+- Sa vitesse de vol est réglée sur `0`.
+- Un message lui indique qu'il a été immobilisé par un modérateur.
+- Il est averti qu'une déconnexion pendant le freeze entraînera un bannissement.
+
+### 6. Libération des joueurs (Unfreeze)
+
+La commande `/unfreeze` permet de libérer un joueur précédemment immobilisé.
+
+Elle rétablit les vitesses par défaut de Minecraft :
+
+| Propriété | Valeur |
+|---|---:|
+| Vitesse de marche | `0.2` |
+| Vitesse de vol | `0.1` |
+
+Le joueur peut ainsi se déplacer et voler à nouveau normalement.
+
+### 7. Protection contre la déconnexion pendant un Freeze
+
+AdminTools intègre un mécanisme de protection contre les joueurs qui quittent le serveur pendant leur immobilisation.
+
+Si un joueur se déconnecte alors que sa vitesse de marche est égale à `0`, le plugin lui applique automatiquement un bannissement de **7 jours**.
+
+| Information | Valeur |
+|---|---|
+| Déclencheur | Déconnexion pendant un Freeze |
+| Durée du bannissement | 7 jours |
+| Durée en millisecondes | `604800000` |
+| Raison | Déconnexion lors d'un freeze |
+
+Cette fonctionnalité vise à empêcher les joueurs de contourner une vérification de modération en quittant le serveur.
 
 ---
 
@@ -87,23 +131,25 @@ La commande prévoit :
 
 | Commande | Description | Permission |
 |---|---|---|
-| `/tempban` | Bannissement temporaire d'un joueur | `admintools.tempban.use` |
+| `/tempban` | Bannir temporairement un joueur | `admintools.tempban.use` |
+| `/freeze` | Immobiliser un joueur | `admintools.freeze.use` |
+| `/unfreeze` | Libérer un joueur | `admintools.unfreeze.use` |
 
-### Utilisation de TempBan
+### TempBan
 
-Syntaxe prévue :
+**Syntaxe :**
 
 ```text
 /tempban <joueur> <durée_en_ms> <raison>
 ```
 
-Exemple :
+**Exemple :**
 
 ```text
 /tempban Steve 60000 Triche
 ```
 
-La durée est exprimée en millisecondes :
+La durée est exprimée en millisecondes.
 
 | Durée | Valeur |
 |---|---:|
@@ -112,41 +158,72 @@ La durée est exprimée en millisecondes :
 | 10 minutes | 600 000 |
 | 1 heure | 3 600 000 |
 | 1 jour | 86 400 000 |
+| 1 semaine | 604 800 000 |
+
+### Freeze
+
+**Syntaxe :**
+
+```text
+/freeze <joueur>
+```
+
+**Exemple :**
+
+```text
+/freeze Steve
+```
+
+Le joueur est immédiatement immobilisé.
+
+### Unfreeze
+
+**Syntaxe :**
+
+```text
+/unfreeze <joueur>
+```
+
+**Exemple :**
+
+```text
+/unfreeze Steve
+```
+
+Le joueur retrouve les vitesses de déplacement par défaut.
 
 ---
 
 ## Permissions
 
-Les permissions suivantes sont utilisées par AdminTools :
-
 | Permission | Description | Par défaut |
 |---|---|---|
-| `admintools.tempban.use` | Utiliser la commande TempBan | OP |
+| `admintools.tempban.use` | Utiliser TempBan | OP |
+| `admintools.freeze.use` | Utiliser Freeze | OP |
+| `admintools.unfreeze.use` | Utiliser Unfreeze | OP |
 | `admintools.server.dev` | Grade Développeur | OP |
 | `admintools.server.admin` | Grade Administrateur | OP |
 | `admintools.server.supermoderator` | Grade Super-Modérateur | OP |
 | `admintools.server.moderator` | Grade Modérateur | OP |
 | `admintools.server.guide` | Grade Guide | OP |
 
-> [!NOTE]
->  Ces permissions doivent être configurées dans le plugin externe de gestion des permissions.
-> Sans cela, seul le grade Admin et la commande tempban seront accesibles et seulement pour les joueurs **OP**
+Les permissions permettent de contrôler l'accès aux fonctionnalités et d'identifier les différents grades.
+
+> **Note :** la configuration des groupes et l'attribution des permissions aux joueurs doivent être effectuées avec un plugin externe de gestion des permissions.
 
 ---
 
 ## Installation
 
-1. Télécharger le fichier `.jar` d'AdminTools.
-2. Télécharger et installer un plugin de gestion des permissions.
-3. Ouvrir le dossier de son serveur Minecraft.
+1. Télécharger le fichier `AdminTools.jar`.
+2. Installer un plugin externe de gestion des permissions si nécessaire.
+3. Ouvrir le dossier du serveur Minecraft.
 4. Accéder au dossier `plugins`.
-5. Déposer les fichiers `.jar` des deux plugins dans ce dossier.
+5. Déposer le fichier `AdminTools.jar` dans ce dossier.
 6. Redémarrer le serveur.
-7. Configurer les groupes et les permissions depuis le plugin de gestion des permissions.
+7. Configurer les permissions et les grades.
 
-AdminTools sera chargé automatiquement au démarrage du serveur.
-
-**Attention :** sans plugin de gestion des permissions correctement configuré, le système de grades d'AdminTools ne pourra pas fonctionner comme prévu.
+AdminTools sera automatiquement chargé au démarrage du serveur.
 
 ---
 
@@ -156,12 +233,15 @@ AdminTools sera chargé automatiquement au démarrage du serveur.
 AdminTools/
 ├── src/
 │   ├── plugin.yml
+│   ├── readme.md
 │   └── fr/
 │       └── harryruto/
 │           └── admintools/
 │               ├── Main.java
 │               ├── commands/
-│               │   └── TempBanCommand.java
+│               │   ├── TempBanCommand.java
+│               │   ├── FreezePlayerCommand.java
+│               │   └── UnfreezePlayerCommand.java
 │               └── events/
 │                   ├── PlayerConnectionEvent.java
 │                   └── PlayerUnconnectEvent.java
@@ -171,12 +251,12 @@ AdminTools/
 
 ## Journalisation
 
-AdminTools affiche des messages dans la console lors de son activation et de sa désactivation.
+AdminTools utilise différents préfixes pour identifier les messages dans la console :
 
-Préfixes utilisés :
-
-- `[AdminTools -- DEBUG]` : informations de fonctionnement.
+- `[AdminTools -- DEBUG]` : informations relatives au fonctionnement du plugin.
 - `[AdminTools -- LOGS]` : informations relatives aux bannissements.
+
+Le plugin affiche également des messages lors de son activation et de sa désactivation.
 
 ---
 
@@ -190,4 +270,4 @@ Version actuelle : **1.0**
 
 ---
 
-*AdminTools est un projet en développement. De nouvelles fonctionnalités pourront être ajoutées au fil des mises à jour.*
+*AdminTools est un projet en développement. De nouvelles fonctionnalités et améliorations pourront être ajoutées au fil des mises à jour.*
