@@ -17,11 +17,32 @@ AdminTools est un plugin Minecraft développé en Java par **Harryruto**. Il a p
 | API | Bukkit / Spigot |
 | Licence | Non renseignée |
 
+---
+
+## Dépendance obligatoire : gestion des permissions
+
+**AdminTools nécessite un plugin externe de gestion des permissions pour fonctionner correctement avec son système de grades.**
+
+AdminTools ne possède pas son propre système de gestion des groupes et des permissions.
+
+Un plugin externe est donc indispensable pour :
+
+- Créer et gérer les groupes de permissions.
+- Attribuer des grades aux joueurs.
+- Définir les permissions associées à chaque grade.
+- Gérer les accès des différents membres du serveur.
+
+AdminTools récupère les permissions fournies par ce plugin externe afin d'identifier les grades des joueurs et d'appliquer les préfixes correspondants.
+
+**Important :** la création des groupes, l'attribution des grades et la configuration des permissions doivent être effectuées directement depuis le plugin externe de gestion des permissions.
+
+---
+
 ## Fonctionnalités
 
 ### Gestion des grades
 
-AdminTools permet d'attribuer différents grades aux membres du serveur grâce à un système de permissions.
+AdminTools permet d'identifier différents grades sur le serveur grâce à un système de permissions externe.
 
 Les grades disponibles sont :
 
@@ -52,6 +73,7 @@ Lorsqu'un joueur quitte le serveur, AdminTools affiche un message personnalisé 
 Le plugin intègre une commande permettant de bannir temporairement un joueur.
 
 La commande prévoit :
+
 - Le choix du joueur concerné.
 - Une durée de bannissement en millisecondes.
 - Une raison de bannissement.
@@ -95,6 +117,8 @@ La durée est exprimée en millisecondes :
 
 ## Permissions
 
+Les permissions suivantes sont utilisées par AdminTools :
+
 | Permission | Description | Par défaut |
 |---|---|---|
 | `admintools.tempban.use` | Utiliser la commande TempBan | OP |
@@ -104,17 +128,23 @@ La durée est exprimée en millisecondes :
 | `admintools.server.moderator` | Grade Modérateur | OP |
 | `admintools.server.guide` | Grade Guide | OP |
 
+Ces permissions doivent être configurées dans le plugin externe de gestion des permissions.
+
 ---
 
 ## Installation
 
-1. Télécharger le fichier `.jar` du plugin.
-2. Ouvrir le dossier de son serveur Minecraft.
-3. Accéder au dossier `plugins`.
-4. Déposer le fichier `AdminTools.jar` dans ce dossier.
-5. Redémarrer le serveur.
+1. Télécharger le fichier `.jar` d'AdminTools.
+2. Télécharger et installer un plugin de gestion des permissions.
+3. Ouvrir le dossier de son serveur Minecraft.
+4. Accéder au dossier `plugins`.
+5. Déposer les fichiers `.jar` des deux plugins dans ce dossier.
+6. Redémarrer le serveur.
+7. Configurer les groupes et les permissions depuis le plugin de gestion des permissions.
 
-Le plugin sera chargé automatiquement au démarrage.
+AdminTools sera chargé automatiquement au démarrage du serveur.
+
+**Attention :** sans plugin de gestion des permissions correctement configuré, le système de grades d'AdminTools ne pourra pas fonctionner comme prévu.
 
 ---
 
