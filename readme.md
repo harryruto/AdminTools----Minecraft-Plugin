@@ -266,7 +266,7 @@ Le plugin affiche également des messages lors de son activation et de sa désac
 
 Projet : AdminTools
 
-Version actuelle : **1.0**
+Version actuelle : **1.1**
 
 ---
 
