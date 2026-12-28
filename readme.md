@@ -130,7 +130,7 @@ Les permissions suivantes sont utilisées par AdminTools :
 
 > [!NOTE]
 >  Ces permissions doivent être configurées dans le plugin externe de gestion des permissions.
-> Sans cela, seul le grade Admin et la commande tempban seront accesibles et seulement pour le joueurs **OP**
+> Sans cela, seul le grade Admin et la commande tempban seront accesibles et seulement pour les joueurs **OP**
 
 ---
 
