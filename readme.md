@@ -13,7 +13,7 @@ The plugin focuses on providing useful administration features while keeping con
 | Information | Value |
 |---|---|
 | Name | AdminTools |
-| Version | 1.3 |
+| Version | 1.4 |
 | Developer | Harryruto |
 | Language | Java |
 | API | Bukkit / Spigot |
