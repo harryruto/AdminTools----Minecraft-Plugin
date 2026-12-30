@@ -9,15 +9,28 @@ import java.util.Date;
 import java.text.SimpleDateFormat;
 
 public class TempBanCommand implements CommandExecutor {
-
-    @Override
+	
+	@Override
     public boolean onCommand(CommandSender admin, Command command, String arg, String args[]) {
-    	if (args[1] == null) {
-    		admin.sendMessage("§cUtilisation : /tempban {joueur} {durée en ms (1s = 1000ms)} {raison}");
-    	} else if (args[2] == null) {
-    		admin.sendMessage("§cUtilisation : /tempban {joueur} {durée en ms (1s = 1000ms)} {raison}");
-    	} else {
-        long banDuration = Long.parseLong(args[1]);
+		
+		long banDuration;
+
+		if (args[1].contains("s")) {
+		    banDuration = 1_000L * Long.parseLong(args[1].replace("s", ""));
+		} else if (args[1].contains("m")) {
+		    banDuration = 60_000L * Long.parseLong(args[1].replace("m", ""));
+		} else if (args[1].contains("h")) {
+		    banDuration = 3_600_000L * Long.parseLong(args[1].replace("h", ""));
+		} else if (args[1].contains("d")) {
+		    banDuration = 86_400_000L * Long.parseLong(args[1].replace("d", ""));
+		} else if (args[1].contains("w")) {
+		    banDuration = 604_800_000L * Long.parseLong(args[1].replace("w", ""));
+		} else if (args[1].contains("y")) {
+		    banDuration = 31_536_000_000L * Long.parseLong(args[1].replace("y", "")); // 365 jours
+		} else {
+		 banDuration = Long.parseLong(args[1]);
+		}
+        
         Date banTimestamp = new Date(System.currentTimeMillis() + banDuration);
 
         Player player = Bukkit.getPlayer(args[0]);
@@ -25,7 +38,7 @@ public class TempBanCommand implements CommandExecutor {
         String banEndDate = new SimpleDateFormat("dd/MM/yyyy à HH:mm:ss").format(banTimestamp);
 
         player.ban("§c" + args[2], banTimestamp, "Admin Tools", false);
-
+        
         player.kickPlayer(
             "§c§lBANNISSEMENT\n\n" +
             "§7Vous avez été banni du serveur.\n\n" +
@@ -33,9 +46,12 @@ public class TempBanCommand implements CommandExecutor {
             "§fFin du bannissement : §c" + banEndDate + "\n\n" +
             "§7Pour toute contestation, contactez le staff."
         );
-        System.out.println("§4[AdminTools -- LOGS] §6Le joueur §c"+ player + " §6a été banni");
-        admin.sendMessage("§4[AdminTools -- LOGS] §6Le joueur §c"+ player + " §6a été banni");
-    		}
-        return true;
+        
+    
+        System.out.println("[Modération] Le joueur "+ player + " a été banni");
+        admin.sendMessage("§e[Modération] §2✔ §6Le joueur §c"+ player + " §6a été banni jusqu'au §c" + banEndDate +" §6pour §c" + args[2]);
+        Bukkit.broadcastMessage("§7» §4[BAN] §c" + player + " §6a essayé de passer à travers les mailles du filet mais à été banni pour §c"+ args[2]);
+       
+        	return true;
     }
 }
