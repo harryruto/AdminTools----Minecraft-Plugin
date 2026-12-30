@@ -2,6 +2,7 @@ package fr.harryruto.admintools;
 
 import org.bukkit.plugin.java.JavaPlugin;
 
+import fr.harryruto.admintools.commands.AdminToolsInfosCommand;
 import fr.harryruto.admintools.commands.FreezePlayerCommand;
 import fr.harryruto.admintools.commands.TempBanCommand;
 import fr.harryruto.admintools.commands.UnfreezePlayerCommand;
@@ -17,6 +18,7 @@ public class Main extends JavaPlugin{
 		getCommand("tempban").setExecutor(new TempBanCommand());
 		getCommand("freeze").setExecutor(new FreezePlayerCommand());
 		getCommand("unfreeze").setExecutor(new UnfreezePlayerCommand());
+		getCommand("adtinfos").setExecutor(new AdminToolsInfosCommand());
 		System.out.println("[AdminTools -- DEBUG] Le plugin est lancé");
 	}
 	
