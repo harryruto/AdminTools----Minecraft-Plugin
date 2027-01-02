@@ -2,9 +2,9 @@
 
 **A lightweight Minecraft server administration and moderation plugin developed by Harryruto.**
 
-AdminTools is a Java-based plugin designed to simplify Minecraft server management. It provides staff rank identification, customized player messages, moderation commands and automated punishment systems.
+AdminTools is a Java-based plugin designed to simplify Minecraft server management. It provides staff rank identification, customized player messages, moderation commands, reporting tools and automated punishment systems.
 
-The plugin focuses on providing useful administration features while keeping configuration and usage straightforward.
+The plugin aims to offer practical administration features while keeping configuration and usage straightforward.
 
 ---
 
@@ -13,10 +13,11 @@ The plugin focuses on providing useful administration features while keeping con
 | Information | Value |
 |---|---|
 | Name | AdminTools |
-| Version | 1.4 |
+| Version | 1.5 |
 | Developer | Harryruto |
 | Language | Java |
 | API | Bukkit / Spigot |
+| API Version | 26.4 |
 | Main class | `fr.harryruto.admintools.Main` |
 
 ## Features
@@ -106,20 +107,7 @@ Supported duration formats:
 
 Numeric durations without a suffix are also interpreted as milliseconds.
 
-**Examples:**
-
-| Duration | Format |
-|---|---|
-| 30 seconds | `30s` |
-| 1 minute | `1m` |
-| 10 minutes | `10m` |
-| 1 hour | `1h` |
-| 1 day | `1d` |
-| 1 week | `1w` |
-| 1 year | `1y` |
-
 When a ban is issued, the plugin:
-
 - Applies the temporary ban.
 - Records the reason.
 - Calculates the expiration date.
@@ -155,6 +143,70 @@ Restored speeds:
 - Walking speed: `0.2`
 - Flying speed: `0.1`
 
+### Announcement System
+
+The `/announce` command allows authorized staff members to broadcast announcements to every player currently connected to the server.
+
+This is useful for sharing important server information, maintenance notices or general announcements.
+
+**Syntax:**
+
+```text
+/announce <message>
+```
+
+**Example:**
+
+```text
+/announce Welcome to the server!
+```
+
+Announcements are displayed using a dedicated colored format:
+
+```text
+[Annonce] Welcome to the server!
+```
+
+**Permission:**
+
+`admintools.announce.use`
+
+### Player Report System
+
+The `/report` command allows players to report other players directly to the staff team.
+
+When a report is submitted:
+
+- The reported player's name is included in the notification.
+- The specified reason is included in the report.
+- The staff team receives a notification.
+- The reporting player receives a confirmation message.
+
+**Syntax:**
+
+```text
+/report <player> <reason>
+```
+
+**Example:**
+
+```text
+/report Steve Cheating
+```
+
+The staff notification uses a dedicated report format:
+
+```text
+[Report] Steve a été signalé pour Cheating
+```
+
+The reporting player receives a confirmation that their report has been transmitted to the staff.
+
+**Permissions:**
+
+- `admintools.report.use` — Allows players to use the report command.
+- `admintools.server.staff` — Allows staff members to receive report notifications.
+
 ### Plugin Information
 
 The `/adtinfos` command displays information about AdminTools directly in the Minecraft chat.
@@ -181,6 +233,8 @@ Displayed information:
 | `/freeze <player>` | Freezes a player | `admintools.freeze.use` |
 | `/unfreeze <player>` | Unfreezes a player | `admintools.unfreeze.use` |
 | `/adtinfos` | Displays plugin information | `admintools.adtinfos.use` |
+| `/announce <message>` | Broadcasts an announcement | `admintools.announce.use` |
+| `/report <player> <reason>` | Reports a player to staff | `admintools.report.use` |
 
 ## Permissions
 
@@ -191,10 +245,13 @@ Displayed information:
 | `admintools.server.supermoderator` | Super Moderator rank | OP |
 | `admintools.server.moderator` | Moderator rank | OP |
 | `admintools.server.guide` | Guide rank | OP |
+| `admintools.server.staff` | Receive staff notifications | OP |
 | `admintools.tempban.use` | Use the temporary ban command | OP |
 | `admintools.freeze.use` | Use the freeze command | OP |
 | `admintools.unfreeze.use` | Use the unfreeze command | OP |
 | `admintools.adtinfos.use` | Use the information command | Everyone |
+| `admintools.announce.use` | Use the announcement command | OP |
+| `admintools.report.use` | Use the report command | Everyone |
 
 Permissions can be managed using a compatible permissions management plugin.
 
@@ -223,13 +280,15 @@ AdminTools/
 │               ├── Main.java
 │               ├── commands/
 │               │   ├── AdminToolsInfosCommand.java
+│               │   ├── AnnounceCommand.java
+│               │   ├── ReportCommand.java
 │               │   ├── FreezePlayerCommand.java
 │               │   ├── UnfreezePlayerCommand.java
 │               │   └── TempBanCommand.java
 │               └── events/
 │                   ├── PlayerConnectionEvent.java
 │                   └── PlayerUnconnectEvent.java
-└── README.md
+└── readme.md
 ```
 
 ## Dependencies
