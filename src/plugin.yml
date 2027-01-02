@@ -1,0 +1,69 @@
+name: AdminTools
+version: 1.5
+author: Harryruto
+main: fr.harryruto.admintools.Main
+api-version: 26.4
+
+permissions:
+ admintools.tempban.use:
+  description: "Pouvoir utiliser la commande TempBan"
+  default: op
+ admintools.server.dev:
+  description: "Être développeur"
+  default: op
+ admintools.server.admin:
+  description: "Être administrateur"
+  default: op
+ admintools.server.supermoderator:
+  description: "Être super-modérateur"
+  default: op
+ admintools.server.moderator:
+  description: "Être modérateur"
+  default: op
+ admintools.server.guide:
+  description: "Être guide"
+  default: op
+ admintools.freeze.use:
+  description: "Pouvoir utiliser la commande Freeze"
+  default: op
+ admintools.unfreeze.use:
+  description: "Pouvoir utiliser la commande Unfreeze"
+  default: op
+ admintools.adtinfos.use:
+  description: "Utiliser la commande adtinfos"
+  default: true
+ admintools.announce.use:
+  description: "Pouvoir utiliser la commande Announce"
+  default: op
+ admintools.server.staff:
+  description: "Etre staff"
+  default: op
+ admintools.report.use:
+  description: "Pouvoir utiliser la commande Report"
+  default: true
+
+commands:
+ tempban:
+  permission: admintools.tempban.use
+  permission-message: "Vous n'êtes pas autorisé à utiliser cette commande !"
+  description: "Bannit temporairement un joueur"
+ freeze:
+  permission: admintools.freeze.use
+  permission-message: "Vous n'êtes pas autorisé à utiliser cette commande !"
+  description: "Immobilise un joueur"
+ unfreeze:
+  permission: admintools.unfreeze.use
+  permission-message: "Vous n'êtes pas autorisé à utiliser cette commande !"
+  description: "Arrête d' immobiliser un joueur"
+ adtinfos:
+  permission: admintools.adtinfos.use
+  permission-message: "Vous n'êtes pas autorisé à utiliser cette commande !"
+  description: "Affiche les infos du plugin"
+ announce:
+  permission: admintools.announce.use
+  permission-message: "Vous n'êtes pas autorisé à utiliser cette commande !"
+  description: "Envoie un message à tous les joueurs"
+ report:
+  permission: admintools.report.use
+  permission-message: "Vous n'êtes pas autorisé à utiliser cette commande !"
+  description: "Signale un joueur"
