@@ -1,0 +1,56 @@
+name: AdminTools
+version: 1.4
+author: Harryruto
+main: fr.harryruto.admintools.Main
+
+permissions:
+ admintools.tempban.use:
+  description: "Pouvoir utiliser la commande TempBan"
+  default: op
+
+ admintools.server.dev:
+  description: "Être développeur"
+  default: op
+
+ admintools.server.admin:
+  description: "Être administrateur"
+  default: op
+
+ admintools.server.supermoderator:
+  description: "Être super-modérateur"
+  default: op
+
+ admintools.server.moderator:
+  description: "Être modérateur"
+  default: op
+
+ admintools.server.guide:
+  description: "Être guide"
+  default: op
+ admintools.freeze.use:
+  description: "Pouvoir utiliser la commande Freeze"
+  default: op
+ admintools.unfreeze.use:
+  description: "Pouvoir utiliser la commande Unfreeze"
+  default: op
+ admintools.adtinfos.use:
+  description: "Utiliser la commande admintoolsinfos"
+  default: true
+
+commands:
+ tempban:
+  permission: admintools.tempban.use
+  permission-message: "Vous n'êtes pas autorisé à utiliser cette commande !"
+  description: "Bannit temporairement un joueur"
+ freeze:
+  permission: admintools.freeze.use
+  permission-message: "Vous n'êtes pas autorisé à utiliser cette commande !"
+  description: "Immobilise un joueur"
+ unfreeze:
+  permission: admintools.unfreeze.use
+  permission-message: "Vous n'êtes pas autorisé à utiliser cette commande !"
+  description: "Arrête d' immobiliser un joueur"
+ adtinfos:
+  permission: admintools.adtinfos.use
+  permission-message: "Vous n'êtes pas autorisé à utiliser cette commande !"
+  description: "Affiche les infos du plugin"
